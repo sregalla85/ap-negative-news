@@ -1,25 +1,345 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="Andhra Pradesh negative news monitor">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="styles.css"><title>AP Negative News Monitor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Andhra Pradesh Negative News Monitor">
+<title>AP Negative News Monitor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--line:#29364b;--muted:#9eacc0;--white:#f5f7fb;--red:#f05252;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,sans-serif}
+header{padding:25px 17px 20px;background:linear-gradient(135deg,#182a43,#101827);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#93b8e8;font-weight:800}
+h1{font-size:27px;margin:7px 0}
+.subtitle{color:var(--muted);font-size:13px;margin:0}
+.live{display:inline-flex;align-items:center;gap:7px;color:#86efac;font-size:12px;margin-top:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+main{max-width:1000px;margin:auto;padding:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+.filters{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px;margin-bottom:15px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:12px;color:var(--muted)}
+select,input{display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;background:#0c1524;color:white;border:1px solid var(--line);font-size:14px;min-width:0}
+.search{margin-top:11px}
+button{background:#23334b;color:white;border:1px solid #344760;border-radius:9px;padding:9px 12px;font-size:12px;cursor:pointer}
+button.active{background:#8e252d;border-color:#ef6262;color:white}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px;margin-bottom:5px}
+.categories button{white-space:nowrap}
+.section-title{font-size:17px;margin:18px 0 10px}
+#status{color:var(--muted);font-size:12px;margin:10px 0}
+.cards{display:grid;gap:11px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}
+.meta{font-size:11px;color:var(--muted);line-height:1.7}
+.tag{display:inline-block;background:#48232a;color:#ffb4b4;border:1px solid #75343d;border-radius:20px;padding:3px 9px;font-size:10px;margin:8px 0}
+article h2{font-size:16px;line-height:1.5;margin:3px 0 8px}
+article p{font-size:13px;color:#c1ccda;line-height:1.6;overflow-wrap:anywhere}
+article a{display:inline-block;color:#8ec5ff;text-decoration:none;font-size:13px;margin-top:7px}
+.empty{padding:25px;text-align:center;background:var(--panel);border-radius:12px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(min-width:650px){.cards{grid-template-columns:1fr 1fr}.controls{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
-<header><div><p class="eyebrow" id="regionLabel">ANDHRA PRADESH</p><h1 id="appTitle">Negative News Monitor</h1><p class="sub" id="subtitle">A keyword-based news monitor prototype</p></div></header>
+<header>
+<div class="wrap">
+<p class="eyebrow" id="region">ANDHRA PRADESH</p>
+<h1 id="heading">AP Negative News Monitor</h1>
+<p class="subtitle" id="subtitle">Latest negative news from Andhra Pradesh</p>
+<div class="live"><span class="dot"></span><span id="liveText">AUTO REFRESH · EVERY 5 MINUTES</span></div>
+</div>
+</header>
 <main>
-<section class="controls">
-<label><span id="languageLabel">Language</span><select id="language"><option value="en">English</option><option value="te">తెలుగు</option></select></label>
-<label><span id="districtLabel">District</span><select id="district"><option value="">All Andhra Pradesh</option><option>Guntur</option><option>Palnadu</option><option>Krishna</option><option>NTR</option><option>Bapatla</option><option>Prakasam</option><option>Sri Potti Sriramulu Nellore</option><option>Tirupati</option><option>Chittoor</option><option>Annamayya</option><option>YSR Kadapa</option><option>Kurnool</option><option>Nandyal</option><option>Anantapur</option><option>Sri Sathya Sai</option><option>East Godavari</option><option>West Godavari</option><option>Eluru</option><option>Dr. B. R. Ambedkar Konaseema</option><option>Kakinada</option><option>Alluri Sitharama Raju</option><option>Parvathipuram Manyam</option><option>Vizianagaram</option><option>Visakhapatnam</option><option>Anakapalli</option><option>Srikakulam</option></select></label>
-<label><span id="categoryLabel">Category</span><select id="category"><option value="">All categories</option><option value="crime">Crime</option><option value="politics">Politics</option><option value="accident">Accidents</option><option value="corruption">Corruption</option><option value="public">Public issues</option></select></label>
-<button id="refresh">Refresh news</button>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span id="totalLabel">Negative reports</span></div>
+<div class="stat"><strong id="crimeCount">0</strong><span id="crimeLabel">Crime reports</span></div>
+<div class="stat"><strong id="districtCount">26</strong><span id="districtLabel">Districts covered</span></div>
+</div>
+
+<section class="filters">
+<div class="controls">
+<label><span id="languageLabel">Language</span>
+<select id="language">
+<option value="all">All languages</option>
+<option value="te">తెలుగు</option>
+<option value="en">English</option>
+</select></label>
+<label><span id="districtText">District</span>
+<select id="district">
+<option value="">All Andhra Pradesh</option>
+<option>Alluri Sitharama Raju</option>
+<option>Anakapalli</option>
+<option>Annamayya</option>
+<option>Anantapur</option>
+<option>Bapatla</option>
+<option>Chittoor</option>
+<option>Dr. B. R. Ambedkar Konaseema</option>
+<option>East Godavari</option>
+<option>Eluru</option>
+<option>Guntur</option>
+<option>Kakinada</option>
+<option>Krishna</option>
+<option>Kurnool</option>
+<option>Nandyal</option>
+<option>NTR</option>
+<option>Palnadu</option>
+<option>Parvathipuram Manyam</option>
+<option>Prakasam</option>
+<option>Srikakulam</option>
+<option>Sri Potti Sriramulu Nellore</option>
+<option>Sri Sathya Sai</option>
+<option>Tirupati</option>
+<option>Visakhapatnam</option>
+<option>Vizianagaram</option>
+<option>West Godavari</option>
+<option>YSR Kadapa</option>
+</select></label>
+<label><span id="sortLabel">Sort</span>
+<select id="sort">
+<option value="new">Latest first</option>
+<option value="old">Oldest first</option>
+</select></label>
+</div>
+<label class="search"><span id="searchLabel">Search headlines</span>
+<input id="search" type="search" placeholder="Search news, place or publisher...">
+</label>
 </section>
-<p id="status" role="status">Tap Refresh news to load recent reports.</p>
-<section id="results" aria-live="polite"></section>
-<p class="disclaimer" id="disclaimer">Prototype only. Keyword matching can miss relevant stories or classify reports incorrectly. Verify every story with its original publisher.</p>
+
+<h2 class="section-title" id="categoryHeading">Negative news categories</h2>
+<div class="categories" id="categories"></div>
+<p id="status" role="status">Loading news...</p>
+<section class="cards" id="results" aria-live="polite"></section>
+<p class="subtitle" id="disclaimer" style="margin-top:20px;line-height:1.7">
+This monitor uses keyword-based classification. Some reports may be missed or incorrectly categorized. Verify important information with the original publisher.
+</p>
 </main>
 <footer id="footer">AP Negative News Monitor · Personal-use prototype</footer>
-<script src="app.js"></script>
-<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-</body></html>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const TEXT={
+en:{
+subtitle:"Latest negative news from Andhra Pradesh",
+language:"Language",district:"District",search:"Search headlines",
+searchHint:"Search news, place or publisher...",
+sort:"Sort",latest:"Latest first",oldest:"Oldest first",
+allDistricts:"All Andhra Pradesh",allLanguages:"All languages",
+categories:"Negative news categories",all:"All negative news",
+crime:"Crime & Law and Order",accident:"Accidents & Disasters",
+corruption:"Corruption & Scams",politics:"Politics & Misconduct",
+public:"Public Issues & Protests",government:"Government Failures",
+health:"Health & Safety",weather:"Weather & Natural Disasters",
+total:"Negative reports",crimeCount:"Crime reports",
+districtCount:"Districts covered",loading:"Loading latest reports...",
+none:"No matching negative reports. Try changing your filters.",
+updated:"Last updated",read:"Read original report ↗",
+error:"Could not load news. Check your connection and try again.",
+disclaimer:"This monitor uses keyword-based classification. Some reports may be missed or incorrectly categorized. Verify important information with the original publisher.",
+footer:"AP Negative News Monitor · Personal-use prototype",
+live:"AUTO REFRESH · EVERY 5 MINUTES"
+},
+te:{
+subtitle:"ఆంధ్రప్రదేశ్ తాజా ప్రతికూల వార్తలు",
+language:"భాష",district:"జిల్లా",search:"వార్తల కోసం వెతకండి",
+searchHint:"వార్త, ప్రాంతం లేదా వార్తా సంస్థ...",
+sort:"క్రమం",latest:"తాజావి ముందు",oldest:"పాతవి ముందు",
+allDistricts:"ఆంధ్రప్రదేశ్ మొత్తం",allLanguages:"అన్ని భాషలు",
+categories:"ప్రతికూల వార్తల వర్గాలు",all:"అన్ని ప్రతికూల వార్తలు",
+crime:"నేరాలు & శాంతిభద్రతలు",accident:"ప్రమాదాలు & విపత్తులు",
+corruption:"అవినీతి & మోసాలు",politics:"రాజకీయాలు & అక్రమాలు",
+public:"ప్రజా సమస్యలు & నిరసనలు",government:"ప్రభుత్వ వైఫల్యాలు",
+health:"ఆరోగ్యం & భద్రత",weather:"వాతావరణం & ప్రకృతి విపత్తులు",
+total:"ప్రతికూల వార్తలు",crimeCount:"నేర వార్తలు",
+districtCount:"జిల్లాలు",loading:"తాజా వార్తలను లోడ్ చేస్తున్నాము...",
+none:"ఈ ఎంపికలకు సరిపడే వార్తలు లేవు. ఫిల్టర్లను మార్చండి.",
+updated:"చివరిగా నవీకరించిన సమయం",read:"అసలు వార్త చదవండి ↗",
+error:"వార్తలను లోడ్ చేయలేకపోయాము. ఇంటర్నెట్‌ను తనిఖీ చేయండి.",
+disclaimer:"ఈ పర్యవేక్షణ కీలక పదాల ఆధారంగా వార్తలను వర్గీకరిస్తుంది. కొన్ని వార్తలు తప్పిపోవచ్చు లేదా తప్పుగా వర్గీకరించబడవచ్చు. ముఖ్యమైన వివరాలను అసలు వార్తలో ధృవీకరించండి.",
+footer:"ఏపీ ప్రతికూల వార్తల పర్యవేక్షణ · వ్యక్తిగత వినియోగ నమూనా",
+live:"ప్రతి 5 నిమిషాలకు ఆటో రిఫ్రెష్"
+}
+};
+
+const CATS=[
+["all","All negative news","అన్ని ప్రతికూల వార్తలు"],
+["crime","Crime","నేరాలు"],
+["accident","Accidents","ప్రమాదాలు"],
+["corruption","Corruption","అవినీతి"],
+["politics","Politics","రాజకీయాలు"],
+["public","Public issues","ప్రజా సమస్యలు"],
+["government","Government failures","ప్రభుత్వ వైఫల్యాలు"],
+["health","Health & safety","ఆరోగ్యం & భద్రత"],
+["weather","Weather & disasters","వాతావరణం & విపత్తులు"]
+];
+
+const RULES={
+crime:/murder|assault|theft|robbery|arrest|rape|kidnap|gang|attack|crime|shooting|హత్య|దొంగతనం|దాడి|దోపిడీ|అత్యాచారం|కిడ్నాప్|చోరీ|నేరం|హత్యాయత్నం/i,
+accident:/accident|crash|collision|fire accident|explosion|drown|injur|fatal|మంటలు|ప్రమాదం|గాయాలు|మృతి|మరణం|వాహనం బోల్తా|పేలుడు/i,
+corruption:/corruption|bribe|scam|fraud|embezzle|irregularit|లంచం|అవినీతి|కుంభకోణం|మోసం|అక్రమాలు/i,
+politics:/political clash|party clash|political violence|minister|mla|election violence|రాజకీయ ఘర్షణ|పార్టీల మధ్య ఘర్షణ|మంత్రి.*వివాదం|రాజకీయ దాడి/i,
+public:/protest|shortage|pollution|water crisis|strike|agitation|నిరసన|ఆందోళన|నీటి ఎద్దడి|కాలుష్యం|ధర్నా|ప్రజా సమస్య/i,
+government:/government failure|official negligence|administrative failure|civic neglect|అధికారుల నిర్లక్ష్యం|ప్రభుత్వ వైఫల్యం|పాలనా వైఫల్యం|అధికారులపై విమర్శ/i,
+health:/hospital negligence|medical negligence|food poisoning|disease outbreak|unsafe food|ఆసుపత్రి నిర్లక్ష్యం|వైద్యుల నిర్లక్ష్యం|కలుషిత ఆహారం|వ్యాధి వ్యాప్తి/i,
+weather:/flood|cyclone|storm|heatwave|drought|heavy rain|landslide|వరద|తుఫాను|భారీ వర్షం|వడగాలులు|కరువు|కొండచరియ/i
+};
+
+const DIST={
+"Guntur":["guntur","గుంటూరు"],
+"Palnadu":["palnadu","పల్నాడు"],
+"Krishna":["krishna","కృష్ణా"],
+"NTR":["ntr","విజయవాడ"],
+"Bapatla":["bapatla","బాపట్ల"],
+"Prakasam":["prakasam","ఒంగోలు","ప్రకాశం"],
+"Sri Potti Sriramulu Nellore":["nellore","నెల్లూరు"],
+"Tirupati":["tirupati","తిరుపతి"],
+"Chittoor":["chittoor","చిత్తూరు"],
+"Annamayya":["annamayya","అన్నమయ్య"],
+"YSR Kadapa":["kadapa","కడప"],
+"Kurnool":["kurnool","కర్నూలు"],
+"Nandyal":["nandyal","నంద్యాల"],
+"Anantapur":["anantapur","అనంతపురం"],
+"Sri Sathya Sai":["sathya sai","పుట్టపర్తి"],
+"East Godavari":["east godavari","రాజమండ్రి","తూర్పు గోదావరి"],
+"West Godavari":["west godavari","పశ్చిమ గోదావరి"],
+"Eluru":["eluru","ఏలూరు"],
+"Dr. B. R. Ambedkar Konaseema":["konaseema","కోనసీమ"],
+"Kakinada":["kakinada","కాకినాడ"],
+"Alluri Sitharama Raju":["alluri","పాడేరు"],
+"Parvathipuram Manyam":["parvathipuram","పార్వతీపురం"],
+"Vizianagaram":["vizianagaram","విజయనగరం"],
+"Visakhapatnam":["visakhapatnam","విశాఖపట్నం","విశాఖ"],
+"Anakapalli":["anakapalli","అనకాపల్లి"],
+"Srikakulam":["srikakulam","శ్రీకాకుళం"]
+};
+
+let articles=[];
+let selectedCategory="all";
+let feedUpdated="";
+
+function lang(){return $("language").value}
+function t(key){return TEXT[lang()][key]||TEXT.en[key]||key}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function classify(a){
+ const text=(a.title||"")+" "+(a.summary||"");
+ for(const [key,regex] of Object.entries(RULES)){
+  if(regex.test(text))return key;
+ }
+ return "other";
+}
+
+function updateLabels(){
+ const te=lang()==="te";
+ document.documentElement.lang=te?"te":"en";
+ $("subtitle").textContent=t("subtitle");
+ $("languageLabel").textContent=t("language");
+ $("districtText").textContent=t("district");
+ $("searchLabel").textContent=t("search");
+ $("search").placeholder=t("searchHint");
+ $("sortLabel").textContent=t("sort");
+ $("categoryHeading").textContent=t("categories");
+ $("totalLabel").textContent=t("total");
+ $("crimeLabel").textContent=t("crimeCount");
+ $("districtLabel").textContent=t("districtCount");
+ $("disclaimer").textContent=t("disclaimer");
+ $("footer").textContent=t("footer");
+ $("liveText").textContent=t("live");
+ $("district").options[0].text=t("allDistricts");
+ $("sort").options[0].text=t("latest");
+ $("sort").options[1].text=t("oldest");
+ drawCategories();
+ render();
+}
+
+function drawCategories(){
+ $("categories").innerHTML=CATS.map(([key,en,te])=>
+ `<button data-cat="${key}" class="${selectedCategory===key?"active":""}">${lang()==="te"?te:en}</button>`
+ ).join("");
+ $("categories").querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   selectedCategory=btn.dataset.cat;
+   drawCategories();
+   render();
+  });
+ });
+}
+
+function districtMatch(a){
+ const d=$("district").value;
+ if(!d)return true;
+ const aliases=DIST[d]||[d.toLowerCase()];
+ const text=((a.title||"")+" "+(a.summary||"")+" "+(a.district||"")).toLowerCase();
+ return aliases.some(x=>text.includes(x.toLowerCase()));
+}
+
+function dateValue(a){
+ const value=Date.parse(a.published||"");
+ return Number.isNaN(value)?0:value;
+}
+
+function render(){
+ const query=$("search").value.trim().toLowerCase();
+ let rows=articles.map(a=>({...a,_category:classify(a)}))
+ .filter(a=>a._category!=="other")
+ .filter(a=>selectedCategory==="all"||a._category===selectedCategory)
+ .filter(a=>lang()==="all"||a.language===lang())
+ .filter(districtMatch)
+ .filter(a=>!query||((a.title||"")+" "+(a.summary||"")+" "+(a.source||"")).toLowerCase().includes(query));
+
+ rows.sort((a,b)=>$("sort").value==="old"?dateValue(a)-dateValue(b):dateValue(b)-dateValue(a));
+
+ $("total").textContent=rows.length;
+ $("crimeCount").textContent=articles.filter(a=>classify(a)==="crime").length;
+ $("status").textContent=rows.length+" · "+t("updated")+" "+(feedUpdated||"—");
+
+ if(!rows.length){
+  $("results").innerHTML=`<div class="empty">${esc(t("none"))}</div>`;
+  return;
+ }
+
+ $("results").innerHTML=rows.map(a=>{
+  const url=/^https?:\/\//i.test(a.url||"")?a.url:"#";
+  const category=CATS.find(c=>c[0]===a._category);
+  const date=a.published?new Date(a.published).toLocaleString():"";
+  return `<article>
+  <div class="meta">${esc(a.source||"News publisher")} · ${esc(date)}</div>
+  <span class="tag">${esc(lang()==="te"?category[2]:category[1])}</span>
+  <h2>${esc(a.title||"Untitled report")}</h2>
+  ${a.summary?`<p>${esc(a.summary.replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").slice(0,350))}</p>`:""}
+  <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(t("read"))}</a>
+  </article>`;
+ }).join("");
+}
+
+async function loadNews(){
+ $("status").textContent=t("loading");
+ try{
+  const response=await fetch("./news.json?v="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  articles=Array.isArray(data.articles)?data.articles:[];
+  feedUpdated=data.updated?new Date(data.updated).toLocaleString():"";
+  render();
+ }catch(error){
+  $("status").textContent=t("error")+" ("+error.message+")";
+ }
+}
+
+$("language").addEventListener("change",updateLabels);
+$("district").addEventListener("change",render);
+$("search").addEventListener("input",render);
+$("sort").addEventListener("change",render);
+
+updateLabels();
+loadNews();
+setInterval(loadNews,5*60*1000);
+</script>
+</body>
+</html>
