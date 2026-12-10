@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Andhra Pradesh negative news monitor">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>AP Negative News Monitor</title>
+</head>
+<body>
+<header><div><p class="eyebrow">ANDHRA PRADESH</p><h1>Negative News Monitor</h1><p class="sub">A keyword-based news monitor prototype</p></div></header>
+<main>
+<section class="controls">
+<label>Language<select id="language"><option value="en">English</option><option value="te">తెలుగు</option></select></label>
+<label>District<select id="district"><option value="">All Andhra Pradesh</option><option>Guntur</option><option>Palnadu</option><option>Krishna</option><option>NTR</option><option>Bapatla</option><option>Prakasam</option><option>Sri Potti Sriramulu Nellore</option><option>Tirupati</option><option>Chittoor</option><option>Annamayya</option><option>YSR Kadapa</option><option>Kurnool</option><option>Nandyal</option><option>Anantapur</option><option> Sri Sathya Sai</option><option>East Godavari</option><option>West Godavari</option><option>Eluru</option><option>Dr. B. R. Ambedkar Konaseema</option><option>Kakinada</option><option>Alluri Sitharama Raju</option><option>Parvathipuram Manyam</option><option>Vizianagaram</option><option>Visakhapatnam</option><option>Anakapalli</option><option>Srikakulam</option></select></label>
+<label>Category<select id="category"><option value="">All categories</option><option value="crime">Crime</option><option value="politics">Politics</option><option value="accident">Accidents</option><option value="corruption">Corruption</option><option value="public">Public issues</option></select></label>
+<button id="refresh">Refresh news</button>
+</section>
+<p id="status" role="status">Tap Refresh news to load recent reports.</p>
+<section id="results" aria-live="polite"></section>
+<p class="disclaimer">Prototype only. Keyword matching can miss relevant stories or classify reports incorrectly. Verify every story with its original publisher.</p>
+</main>
+<footer>AP Negative News Monitor · Personal-use prototype</footer>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>
