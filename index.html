@@ -227,13 +227,27 @@ function lang(){return $("language").value}
 function t(key){return TEXT[lang()][key]||TEXT.en[key]||key}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
+
 function classify(a){
- const text=(a.title||"")+" "+(a.summary||"");
- for(const [key,regex] of Object.entries(RULES)){
-  if(regex.test(text))return key;
+ const text=((a.title||"")+" "+(a.summary||"")).toLowerCase();
+
+ const rules={
+  crime:/murder|assault|theft|robbery|arrest|rape|kidnap|attack|crime|దాడి|హత్య|దొంగతనం|దోపిడీ|అత్యాచారం|కిడ్నాప్|చోరీ|నేరం|హత్యాయత్నం/,
+  accident:/accident|crash|collision|fire|explosion|drown|injur|fatal|ప్రమాదం|మంటలు|గాయాలు|మృతి|మరణం|పేలుడు|వరద ప్రమాదం/,
+  corruption:/corruption|bribe|scam|fraud|embezzle|లంచం|అవినీతి|కుంభకోణం|మోసం|అక్రమాలు/,
+  politics:/political clash|party clash|political violence|minister|mla|election violence|రాజకీయ ఘర్షణ|పార్టీల మధ్య ఘర్షణ|రాజకీయ దాడి|మంత్రి.*వివాదం/,
+  public:/protest|shortage|pollution|water crisis|strike|agitation|నిరసన|ఆందోళన|నీటి ఎద్దడి|కాలుష్యం|ధర్నా|ప్రజా సమస్య/,
+  government:/government failure|official negligence|administrative failure|civic neglect|అధికారుల నిర్లక్ష్యం|ప్రభుత్వ వైఫల్యం|పాలనా వైఫల్యం/,
+  health:/hospital negligence|medical negligence|food poisoning|disease outbreak|unsafe food|ఆసుపత్రి నిర్లక్ష్యం|వైద్యుల నిర్లక్ష్యం|కలుషిత ఆహారం|వ్యాధి వ్యాప్తి/,
+  weather:/flood|cyclone|storm|heatwave|drought|heavy rain|landslide|వరద|తుఫాను|భారీ వర్షం|వడగాలులు|కరువు|కొండచరియ/
+ };
+
+ for(const [key,regex] of Object.entries(rules)){
+  if(regex.test(text)) return key;
  }
  return "other";
 }
+
 
 function updateLabels(){
  const te=lang()==="te";
