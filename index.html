@@ -303,7 +303,7 @@ function render(){
  let rows=articles.map(a=>({...a,_category:classify(a)}))
  .filter(a=>a._category!=="other")
  .filter(a=>selectedCategory==="all"||a._category===selectedCategory)
- .filter(a=>lang()==="all"||a.language===lang())
+ .filter(a=>lang()==="all"||String(a.language||"").toLowerCase().startsWith(lang()))
  .filter(districtMatch)
  .filter(a=>!query||((a.title||"")+" "+(a.summary||"")+" "+(a.source||"")).toLowerCase().includes(query));
 
